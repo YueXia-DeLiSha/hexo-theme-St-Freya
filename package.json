@@ -1,0 +1,86 @@
+{
+  "modifiedBy": "Modified by YueXia-DeLiSha",
+  "name": "hexo-theme-st-freya",
+  "version": "4.0.0",
+  "description": "St Freya - A Hexo theme based on Solitude.",
+  "main": "package.json",
+  "files": [
+    "layout",
+    "languages",
+    "source",
+    "scripts",
+    "_config.yml",
+    "plugins.yml",
+    "package.json",
+    "README.md",
+    "README_en-US.md",
+    "README_es-ES.md",
+    "README_zh-Hant.md",
+    "LICENSE",
+    "NOTICE.md",
+    "NON_COMMERCIAL_NOTICE.md",
+    "MODIFICATION_SCOPE.md",
+    "CHANGELOG.md",
+    "docs/cover-adapt.md",
+    "docs/shared-assets.json",
+    "docs/shared-assets.md"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "release": "semantic-release",
+    "release:dry": "semantic-release --dry-run",
+    "commitlint": "commitlint --edit",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "st-freya",
+    "st freya",
+    "solitude",
+    "Card UI Design"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya.git"
+  },
+  "devDependencies": {
+    "semantic-release": "^25.0.0",
+    "@semantic-release/commit-analyzer": "^13.0.0",
+    "@semantic-release/release-notes-generator": "^14.0.0",
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/npm": "^13.0.0",
+    "@semantic-release/github": "^12.0.0",
+    "@semantic-release/git": "^11.0.0",
+    "@commitlint/cli": "^21.0.0",
+    "@commitlint/config-conventional": "^21.0.0",
+    "husky": "^9.0.0",
+    "lint-staged": "^17.0.0",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {
+    "hexo-renderer-pug": "^3.0.0",
+    "hexo-renderer-stylus": "^3.0.0"
+  },
+  "lint-staged": {
+    "*.{js,json,md,yml,yaml,css}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "bugs": {
+    "url": "https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya/issues"
+  },
+  "homepage": "https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya#readme",
+  "author": "YueXia-DeLiSha",
+  "contributors": [
+    {
+      "name": "everfu",
+      "email": "o@efu.me",
+      "url": "https://github.com/everfu"
+    }
+  ],
+  "license": "Apache-2.0"
+}

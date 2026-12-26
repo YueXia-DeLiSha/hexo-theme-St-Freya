@@ -1,0 +1,17 @@
+//- Modified by YueXia-DeLiSha
+- const cardInfoBackground = theme.aside.my_card.background
+.card-widget.card-info(class=cardInfoBackground ? 'card-info--custom-bg' : '', style=cardInfoBackground ? `--card-info-bg: url("${url_for(cardInfoBackground)}")` : undefined)
+    .card-content
+        .card-info-avatar.is-center
+            .top-group
+                .sayhi#sayhi(data-solitude-action="changeWittyWord")
+        .description!= theme.aside.my_card.content
+        .bottom-group
+            span.left
+                .name= config.author
+                .desc!= theme.aside.my_card.description
+            .social-icons.is-center
+                each value, label in theme.aside.my_card.information || {}
+                    - var array = value.split('||')
+                    a.social-icon(href=url_for(trim(array[0])), title=label, heotip=label)
+                        i.solitude(class=array[1])

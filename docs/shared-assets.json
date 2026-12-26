@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "source_project": "astro-solitude",
+  "style": "Existing Astro paper airplane, navy/cream/coral paper-cut illustrations",
+  "assets": [
+    {
+      "source": "public/img/404.avif",
+      "targets": {
+        "astro": "public/img/404.avif",
+        "hexo": "source/img/404.avif",
+        "hugo": "static/img/404.avif"
+      },
+      "sha256": "eeaa26bbc2ccb9e9ce9b242c9a4f774b1605520e0cdc648ea29afb51b9b9b7c0",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/default.avif",
+      "targets": {
+        "astro": "public/img/default.avif",
+        "hexo": "source/img/default.avif",
+        "hugo": "static/img/default.avif"
+      },
+      "sha256": "505edfc8e1a19ca8eb778145908e8ee75c1dc3f2cb3a58a3ee7aab074ace43a5",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/default_avatar.avif",
+      "targets": {
+        "astro": "public/img/default_avatar.avif",
+        "hexo": "source/img/default_avatar.avif",
+        "hugo": "static/img/default_avatar.avif"
+      },
+      "sha256": "c5e7501ea2e31066865622d4fb98dbf821efc86146a9b9555087da96ff0eacad",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/error_load.avif",
+      "targets": {
+        "astro": "public/img/error_load.avif",
+        "hexo": "source/img/error_load.avif",
+        "hugo": "static/img/error_load.avif"
+      },
+      "sha256": "a9fd7ec2ccf13a1dee998d3657fd4bdf55c12d17ba2601d1b07e3727511b1ee0",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/logo.png",
+      "targets": {
+        "astro": "public/img/logo.png",
+        "hexo": "source/img/logo.png",
+        "hugo": "static/img/logo.png"
+      },
+      "sha256": "eac1a79da3d8eeec8ddd7a8122b325ca2fcef1fef43676d5e1e46d62a5f22fbf",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/pwa/favicon.png",
+      "targets": {
+        "astro": "public/img/pwa/favicon.png",
+        "hexo": "source/img/pwa/favicon.png",
+        "hugo": "static/img/pwa/favicon.png"
+      },
+      "sha256": "5a58a708abcad776eb958b2ed48bf04e7e7f0b9b3cea66aa7fd6709e17eabedb",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/pwa/favicon_16.png",
+      "targets": {
+        "astro": "public/img/pwa/favicon_16.png",
+        "hexo": "source/img/pwa/favicon_16.png",
+        "hugo": "static/img/pwa/favicon_16.png"
+      },
+      "sha256": "e02a9f4eb880f9de57ca82d966722eee6cef41a6c897dc29347cf478a1e79e7b",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/img/pwa/favicon_32.png",
+      "targets": {
+        "astro": "public/img/pwa/favicon_32.png",
+        "hexo": "source/img/pwa/favicon_32.png",
+        "hugo": "static/img/pwa/favicon_32.png"
+      },
+      "sha256": "66d5f7462d8dd3037d4ca39374830801708e0a137481ede2265ccb0cc72393c9",
+      "provenance": {
+        "kind": "existing-theme-asset",
+        "source_project": "astro-solitude",
+        "attribution": "Solitude theme; retain original copyright and notices"
+      }
+    },
+    {
+      "source": "public/media/shortcodes/README.md",
+      "targets": {
+        "astro": "public/media/shortcodes/README.md",
+        "hexo": "source/media/shortcodes/README.md",
+        "hugo": "exampleSite/static/media/shortcodes/README.md"
+      },
+      "sha256": "8cb7d87d852d921bee38d228cb06597e4faf4d3d645bbd760a6f334b1322bc1d",
+      "provenance": {
+        "kind": "sample-media",
+        "upstream": "https://github.com/mdn/shared-assets",
+        "attribution_file": "media/shortcodes/README.md"
+      }
+    },
+    {
+      "source": "public/media/shortcodes/flower.mp4",
+      "targets": {
+        "astro": "public/media/shortcodes/flower.mp4",
+        "hexo": "source/media/shortcodes/flower.mp4",
+        "hugo": "exampleSite/static/media/shortcodes/flower.mp4"
+      },
+      "sha256": "0cd83d944a6ca7822b4a8306cecc60a36e859b041f6702c6a1ad9ead78924451",
+      "provenance": {
+        "kind": "sample-media",
+        "upstream": "https://github.com/mdn/shared-assets",
+        "attribution_file": "media/shortcodes/README.md"
+      }
+    },
+    {
+      "source": "public/media/shortcodes/friday.mp4",
+      "targets": {
+        "astro": "public/media/shortcodes/friday.mp4",
+        "hexo": "source/media/shortcodes/friday.mp4",
+        "hugo": "exampleSite/static/media/shortcodes/friday.mp4"
+      },
+      "sha256": "339504acdef44f4e50c760e657cf76a8df60f25c91a239682abda56ac1886e90",
+      "provenance": {
+        "kind": "sample-media",
+        "upstream": "https://github.com/mdn/shared-assets",
+        "attribution_file": "media/shortcodes/README.md"
+      }
+    },
+    {
+      "source": "public/media/shortcodes/t-rex-roar.mp3",
+      "targets": {
+        "astro": "public/media/shortcodes/t-rex-roar.mp3",
+        "hexo": "source/media/shortcodes/t-rex-roar.mp3",
+        "hugo": "exampleSite/static/media/shortcodes/t-rex-roar.mp3"
+      },
+      "sha256": "41191d0727073bf848bcc8f0bd851d71a0b0058e901abb1c1b236ad327bda52e",
+      "provenance": {
+        "kind": "sample-media",
+        "upstream": "https://github.com/mdn/shared-assets",
+        "attribution_file": "media/shortcodes/README.md"
+      }
+    },
+    {
+      "source": "docs/shared-assets.md",
+      "targets": {
+        "astro": "docs/shared-assets.md",
+        "hexo": "docs/shared-assets.md",
+        "hugo": "docs/shared-assets.md"
+      },
+      "sha256": "17ecd4999d7ba5961f15dfeadea830b9a6a6f6e3c443c2042ffce2dc77919de2",
+      "provenance": {
+        "kind": "asset-documentation"
+      }
+    }
+  ],
+  "removals": {
+    "astro": [],
+    "hexo": [
+      "source/img/flower.gif",
+      "source/img/icons/apps.svg",
+      ".github/logo.avif",
+      ".github/edgeone.avif"
+    ],
+    "hugo": [
+      "static/img/demo/about/personal-photo-selfie-wide.png",
+      "static/img/demo/about/personal-photo-badge-self.png",
+      ".github/logo.avif"
+    ]
+  }
+}

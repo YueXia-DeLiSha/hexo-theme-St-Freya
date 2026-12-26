@@ -1,0 +1,51 @@
+// --------------------------- start ---------------------------
+// 网站背景与毛玻璃效果
+// 配置项：_config.yml -> background
+body.has-site-bg
+  --site-glass-bg unquote('rgba(255, 255, 255, var(--site-glass-opacity, 0.5))')
+  --site-glass-border rgba(255, 255, 255, 0.45)
+  background-color var(--efu-background)
+  background-image unquote('linear-gradient(rgba(0, 0, 0, var(--site-bg-overlay, 0.25)), rgba(0, 0, 0, var(--site-bg-overlay, 0.25))), var(--site-bg-image)')
+  background-size var(--site-bg-size, cover)
+  background-position var(--site-bg-position, center)
+  background-repeat no-repeat
+  background-attachment var(--site-bg-attachment, fixed)
+
+html[data-theme='dark'] body.has-site-bg
+  --site-glass-bg unquote('rgba(27, 28, 32, var(--site-glass-opacity, 0.5))')
+  --site-glass-border rgba(255, 255, 255, 0.14)
+  background-image unquote('linear-gradient(rgba(0, 0, 0, var(--site-bg-overlay, 0.25)), rgba(0, 0, 0, var(--site-bg-overlay, 0.25))), var(--site-bg-image-dark)')
+
+body.has-site-bg
+  // 首页 / 分类 / 标签文章卡片、侧边栏卡片、归档面板
+  .recent-post-item,
+  .card-widget:not(.card-info),
+  .archive-page-shell
+    background var(--site-glass-bg)
+    border-color var(--site-glass-border)
+    -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+    backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+
+  // 文章页主体面板：用伪元素承载毛玻璃，避免影响内部 fixed 元素定位
+  #post
+    position relative
+    z-index 0
+    background transparent
+
+    &::before
+      content ''
+      position absolute
+      inset 0
+      z-index -1
+      border-radius inherit
+      background var(--site-glass-bg)
+      -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+      backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+      pointer-events none
+
+  .post-radius-bottom
+    background transparent
+
+  .post-comment
+    background transparent
+// --------------------------- end ---------------------------
