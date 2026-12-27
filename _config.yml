@@ -347,6 +347,11 @@ background:
   # Frosted glass background opacity (0 - 1, lower = more transparent, see-through)
   # 毛玻璃底色不透明度（0 - 1，数值越小越透明、背景越清晰；当前已调高透明感）
   glass_opacity: 0.5
+  # Show background image on mobile (screen width ≤ 768px)
+  # true: show background on mobile / false: hide background on mobile and fall back to the theme background color
+  # 手机端是否显示背景图（屏幕宽度 ≤ 768px）
+  # true: 手机端正常显示背景 / false: 手机端隐藏背景图，仅显示主题背景色
+  mobile_enable: true
 # --------------------------- end ---------------------------
 
 # --------------------------- start ---------------------------
@@ -574,6 +579,28 @@ footer:
     # - name: boringbay
     #   url: https://boringbay.com/
     #   img: https://boringbay.com/api/badge/www.efu.me
+
+  # 页脚扩展信息（St Freya 新增）
+  # 位于版权栏上方：左侧为站点徽标与运行时间，右侧为访客统计图
+  extra:
+    enable: false
+    # 站点徽标
+    badge:
+      enable: false
+      image: # 图片地址
+      url: # 点击跳转地址，留空则不可点击
+      alt: St Freya
+    # 站点运行时间
+    runtime:
+      enable: false
+      start: 2024-01-01 00:00:00 # 格式: yyyy-MM-dd HH:mm:ss
+      prefix: 本站已运行
+    # 访客统计图
+    visitors:
+      enable: false
+      image: # 图片地址
+      url: # 点击跳转地址，留空则不可点击
+      alt: 访客计数
 # --------------------------- end ---------------------------
 
 # --------------------------- start ---------------------------

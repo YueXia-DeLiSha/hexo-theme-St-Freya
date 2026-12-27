@@ -16,6 +16,15 @@ html[data-theme='dark'] body.has-site-bg
   --site-glass-border rgba(255, 255, 255, 0.14)
   background-image unquote('linear-gradient(rgba(0, 0, 0, var(--site-bg-overlay, 0.25)), rgba(0, 0, 0, var(--site-bg-overlay, 0.25))), var(--site-bg-image-dark)')
 
+// 手机端隐藏背景图（background.mobile_enable: false），回退为主题背景色
+body.has-site-bg.site-bg-mobile-off
+  +maxWidth768()
+    background-image none
+
+html[data-theme='dark'] body.has-site-bg.site-bg-mobile-off
+  +maxWidth768()
+    background-image none
+
 body.has-site-bg
   // 首页 / 分类 / 标签文章卡片、侧边栏卡片、归档面板
   .recent-post-item,
@@ -48,4 +57,14 @@ body.has-site-bg
 
   .post-comment
     background transparent
+
+  // 页脚同样使用毛玻璃底色，避免站点背景上出现大块纯色页脚
+  #footer
+    background var(--site-glass-bg)
+    border-top 1px solid var(--site-glass-border)
+    -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+    backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+
+    #footer-bar
+      background transparent
 // --------------------------- end ---------------------------

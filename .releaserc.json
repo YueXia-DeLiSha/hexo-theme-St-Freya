@@ -12,7 +12,13 @@
         "changelogTitle": "# Changelog"
       }
     ],
-    "@semantic-release/npm",
+    [
+      "@semantic-release/npm",
+      {
+        "npmPublish": false,
+        "tarballDir": "dist"
+      }
+    ],
     [
       "@semantic-release/git",
       {
@@ -25,7 +31,13 @@
       {
         "addReleases": "bottom",
         "failCommentCondition": false,
-        "releaseSummary": true
+        "releaseSummary": true,
+        "assets": [
+          {
+            "path": "dist/*.tgz",
+            "label": "Theme package (tgz)"
+          }
+        ]
       }
     ]
   ]

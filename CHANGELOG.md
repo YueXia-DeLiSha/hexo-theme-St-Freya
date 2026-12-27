@@ -12,6 +12,31 @@ All notable changes made to **St Freya** (based on `hexo-theme-solitude`).
 
 ---
 
+## 4.1.0 (2026-12-27)
+
+### 修复问题
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `layout/includes/header.pug` | 文章页 `#page-header` 输出 `--post-bg-cover` 变量，传入当前文章封面地址 |
+| `source/css/_post/meta.styl` | `#page-header.post-bg::before` 使用文章封面生成模糊暗化背景，替代大面积纯主题色块；移动端头图铺满并改用黑色渐变遮罩；标题区增加轻微文字阴影；无封面文章卡片内的 `#post #post-info` 去掉主题色背景并改用卡片内文字色，移动端保持左对齐 |
+| `layout/includes/footer.pug` | 新增 `footer.extra` 组件（站点徽标、运行时间、访客统计图），渲染在 `#footer-bar` 上方；运行时间脚本支持 Pjax 刷新；`#st-footer` / `.comment-barrage` / `.footer-bar-right` 仅在启用时输出，消除空节点占位 |
+| `source/css/_layout/footer.styl` | 新增 `.footer-extra*` 样式：左右分布、移动端纵向堆叠、访客统计图浅色底衬 |
+| `source/css/_layout/site-background.styl` | 启用站点背景时，`#footer` 复用毛玻璃底色且 `#footer-bar` 透明，消除纯色大页脚 |
+| `_config.yml` | 新增 `footer.extra` 默认配置与说明 |
+| `scripts/event/merge_config.js` | 补充 `footer.extra` 默认值 |
+| `docs/cover-adapt.md` | 新增第 17 节“文章头图背景与页脚扩展信息”，更新可自定义项总览与变更记录 |
+| `layout/includes/layout.pug` | 读取 `background.mobile_enable`，为 `false` 时在 `<body>` 添加 `site-bg-mobile-off` 类 |
+| `source/css/_layout/site-background.styl` | 新增手机端隐藏背景图规则（≤ 768px，浅色 / 深色模式均生效），回退主题背景色 |
+| `_config.yml`、`scripts/event/merge_config.js` | 在 `background` 下新增 `mobile_enable: true` 配置项与默认值 |
+
+站点侧主题配置（不入主题仓库）：
+
+- 新增 `footer.extra`：站点徽标、运行时间（`start` 与 `prefix` 由站点自行填写）、访客统计图（图片地址由站点自行填写）
+- 删除 `extends.body` 中原来的访客统计 `<div>`、徽标 `<div>` 与运行时间 `<script>` 三段注入
+
+---
+
 ## 2026-12-26
 
 ### 修改的原文件（已添加修改标记）
@@ -99,4 +124,4 @@ All notable changes made to **St Freya** (based on `hexo-theme-solitude`).
 
 ### 未纳入主题仓库的站点侧文件
 
-站点根目录 `E:\solitude主题改造` 下的 Hexo 环境文件（如站点 `_config.yml`、`package.json`、示例文章与测试图片）属于本地运行环境，不属于主题仓库打包内容，因此不列入本 CHANGELOG 的主题文件清单。
+站点根目录下的 Hexo 环境文件（如站点 `_config.yml`、`package.json`、示例文章与测试图片）属于本地运行环境，不属于主题仓库打包内容，因此不列入本 CHANGELOG 的主题文件清单。

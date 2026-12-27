@@ -6,6 +6,15 @@
 include ./mixins/common.pug
 
 - const { information, group } = theme.footer
+- const footerExtra = theme.footer.extra || {}
+- const footerBadge = footerExtra.badge || {}
+- const footerRuntime = footerExtra.runtime || {}
+- const footerVisitors = footerExtra.visitors || {}
+- const showFooterBadge = footerExtra.enable && footerBadge.enable && footerBadge.image
+- const showFooterRuntime = footerExtra.enable && footerRuntime.enable && footerRuntime.start
+- const showFooterVisitors = footerExtra.enable && footerVisitors.enable && footerVisitors.image
+- const hasFooterExtra = showFooterBadge || showFooterRuntime || showFooterVisitors
+- const hasFooterGroups = (group && Object.keys(group).length > 0) || theme.footer.randomlink
 - const hexoUrl = 'https://hexo.io/'
 - const themeRepoUrl = 'https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya'
 - const upstreamRepoUrl = 'https://github.com/everfu/hexo-theme-solitude'
@@ -69,7 +78,7 @@ mixin footerDeals()
 
 //- 页脚分组链接组件
 mixin footerGroups()
-  +conditionalWrapper(group)
+  if hasFooterGroups
     #st-footer
       each value, groupName in group || []
         .footer-group
@@ -133,22 +142,86 @@ mixin beianInfo()
 
 //- 页脚右侧链接组件
 mixin footerRightLinks()
-  +conditionalWrapper(theme.footer.links)
+  if theme.footer.links && theme.footer.links.length > 0
     .footer-bar-right
-      if theme.footer.links && theme.footer.links.length > 0
-        each item in theme.footer.links
-          +link(item.url, '', {
-            class: 'footer-bar-link',
-            title: item.name,
-            heotip: item.name
-          })
-            if item.icon
-              each icon in item.icon
-                +icon(icon)
-            else if item.img
-              img(src=url_for(item.img), alt=item.name)
-            else
-              != item.name
+      each item in theme.footer.links
+        +link(item.url, '', {
+          class: 'footer-bar-link',
+          title: item.name,
+          heotip: item.name
+        })
+          if item.icon
+            each icon in item.icon
+              +icon(icon)
+          else if item.img
+            img(src=url_for(item.img), alt=item.name)
+          else
+            != item.name
+
+//- 页脚扩展信息组件（徽标 / 运行时间 / 访客统计，位于版权栏上方）
+mixin footerExtraInfo()
+  if hasFooterExtra
+    .footer-extra
+      .footer-extra-inner
+        if showFooterBadge || showFooterRuntime
+          .footer-extra-brand
+            if showFooterBadge
+              if footerBadge.url
+                a.footer-extra-badge(href=url_for(footerBadge.url), target="_blank", rel="noopener", title=footerBadge.alt || '')
+                  img.nolazyload(src=url_for(footerBadge.image), alt=footerBadge.alt || '', loading="lazy")
+              else
+                span.footer-extra-badge
+                  img.nolazyload(src=url_for(footerBadge.image), alt=footerBadge.alt || '', loading="lazy")
+            if showFooterRuntime
+              .footer-extra-runtime#site-runtime(data-site-runtime, data-start=footerRuntime.start, data-prefix=footerRuntime.prefix || '')
+                = footerRuntime.prefix || ''
+        if showFooterVisitors
+          if footerVisitors.url
+            a.footer-extra-visitors(href=url_for(footerVisitors.url), target="_blank", rel="noopener", title=footerVisitors.alt || '', aria-label=footerVisitors.alt || '')
+              img.nolazyload(src=footerVisitors.image, alt=footerVisitors.alt || '', loading="lazy")
+          else
+            span.footer-extra-visitors
+              img.nolazyload(src=footerVisitors.image, alt=footerVisitors.alt || '', loading="lazy")
+
+//- 站点运行时间脚本（支持 Pjax 换页后自动刷新）
+mixin footerRuntimeScript()
+  script.
+    (() => {
+      const parseStart = (value) => {
+        const match = String(value || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+        if (!match) {
+          const fallback = new Date(value);
+          return isNaN(fallback.getTime()) ? null : fallback;
+        }
+        return new Date(+match[1], +match[2] - 1, +match[3], +(match[4] || 0), +(match[5] || 0), +(match[6] || 0));
+      };
+      const formatRuntime = (start) => {
+        const s = parseStart(start);
+        if (!s) return '';
+        const n = new Date();
+        let years = n.getFullYear() - s.getFullYear();
+        let months = n.getMonth() - s.getMonth();
+        let days = n.getDate() - s.getDate();
+        let hours = n.getHours() - s.getHours();
+        let minutes = n.getMinutes() - s.getMinutes();
+        if (minutes < 0) { minutes += 60; hours--; }
+        if (hours < 0) { hours += 24; days--; }
+        if (days < 0) { months--; days += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
+        if (months < 0) { months += 12; years--; }
+        return years + '年' + months + '月' + days + '天' + hours + '时' + minutes + '分';
+      };
+      const updateSiteRuntime = () => {
+        document.querySelectorAll('[data-site-runtime]').forEach((el) => {
+          el.textContent = (el.dataset.prefix || '') + formatRuntime(el.dataset.start);
+        });
+      };
+      updateSiteRuntime();
+      if (!window.__stSiteRuntimeTimer) {
+        window.__stSiteRuntimeTimer = setInterval(updateSiteRuntime, 60000);
+        document.addEventListener('pjax:complete', updateSiteRuntime);
+        document.addEventListener('DOMContentLoaded', updateSiteRuntime);
+      }
+    })();
 
 //- 页脚底部栏组件
 mixin footerBar()
@@ -161,12 +234,15 @@ mixin footerBar()
 
 //- 评论弹幕组件
 mixin commentBarrage()
-  +conditionalWrapper(theme.comment.use && theme.comment.commentBarrage)
+  if theme.comment.use && theme.comment.commentBarrage
     .comment-barrage.needEndHide
 
 //- 组装所有页脚组件
 +postFooterBar()
 +footerDeals()
 +footerGroups()
++footerExtraInfo()
+if showFooterRuntime
+  +footerRuntimeScript()
 +footerBar()
 +commentBarrage()

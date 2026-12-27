@@ -8,6 +8,8 @@ include ./mixins/common.pug
 - page.type = is_home() ? 'solitude' : page.type
 - const bgConfig = theme.background || {}
 - const siteBgEnabled = bgConfig.enable !== false && !!bgConfig.image
+- const siteBgMobileEnabled = bgConfig.mobile_enable !== false
+- const siteBgClass = siteBgEnabled ? `has-site-bg${siteBgMobileEnabled ? '' : ' site-bg-mobile-off'}` : ''
 - const toNumber = (value, fallback) => { const num = Number(value); return Number.isFinite(num) ? num : fallback }
 - const siteBgImage = siteBgEnabled ? url_for(bgConfig.image) : ''
 - const siteBgDarkImage = siteBgEnabled ? url_for(bgConfig.dark_image || bgConfig.image) : ''
@@ -18,7 +20,7 @@ html(lang=config.language, data-theme="light", style=siteBgStyle)
     head
         include ./head.pug
     
-    body#body(data-type=page.type, class=siteBgEnabled ? 'has-site-bg' : '')
+    body#body(data-type=page.type, class=siteBgClass)
         //- 背景特效
         if theme.display_mode.universe
             +conditionalWrapper(theme.display_mode.universe)

@@ -161,6 +161,26 @@ hexo.extend.filter.register(
         privacy: null,
         license: null,
         links: null,
+        extra: {
+          enable: false,
+          badge: {
+            enable: false,
+            image: null,
+            url: null,
+            alt: "St Freya",
+          },
+          runtime: {
+            enable: false,
+            start: "2024-01-01 00:00:00",
+            prefix: "本站已运行",
+          },
+          visitors: {
+            enable: false,
+            image: null,
+            url: null,
+            alt: "访客计数",
+          },
+        },
       },
       errorpage: {
         img: "https://7.isyangs.cn/34/65f2e65eae32a-34.png",
@@ -381,6 +401,7 @@ hexo.extend.filter.register(
         overlay: 0.25,
         glass_blur: 18,
         glass_opacity: 0.5,
+        mobile_enable: true,
       },
       translate: {
         enable: false,

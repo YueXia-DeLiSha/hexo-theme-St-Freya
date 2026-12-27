@@ -1,5 +1,7 @@
+//- Modified by YueXia-DeLiSha
 - const not_cover = !(typeof page.not_cover ==='undefined' ? false : page.not_cover)
-header#page-header(class=is_post() && not_cover ? 'post-bg' : 'not-top-img')
+- const headerCover = is_post() && not_cover && page.cover ? url_for(page.cover) : ''
+header#page-header(class=is_post() && not_cover ? 'post-bg' : 'not-top-img', style=headerCover ? `--post-bg-cover: url("${headerCover}")` : undefined)
     include ./nav.pug
     if is_post()
         if !page.not_cover

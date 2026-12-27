@@ -456,6 +456,7 @@ background:
   overlay: 0.25                                  # 背景暗色遮罩（0 - 1）
   glass_blur: 18                                 # 毛玻璃模糊半径（px）
   glass_opacity: 0.5                             # 毛玻璃底色不透明度（0 - 1，越小越透明）
+  mobile_enable: true                            # 手机端（≤ 768px）是否显示背景图；false 时隐藏背景并回退主题背景色
 ```
 
 调参建议：
@@ -464,6 +465,7 @@ background:
 - 想让毛玻璃更朦胧：增大 `glass_blur`（如 `24`–`30`）
 - 想让卡片更实、文字对比度更高：提高 `glass_opacity`（如 `0.7`–`0.85`）
 - 关闭网站背景和毛玻璃：`enable: false`，页面恢复主题原有纯色背景
+- 只在手机端隐藏背景图：保持 `enable: true`，设置 `mobile_enable: false`（桌面端背景不受影响；模板会在 `<body>` 添加 `site-bg-mobile-off` 类，`site-background.styl` 在 `max-width: 768px` 下将 `background-image` 设为 `none`，毛玻璃卡片样式保持不变）
 
 ### 12.3 毛玻璃作用范围与实现
 
@@ -626,6 +628,7 @@ extends:
 | 毛玻璃模糊度 | 主题 `_config.yml` | `background.glass_blur` | 单位 px，越大越模糊 |
 | 毛玻璃透明度 | 主题 `_config.yml` | `background.glass_opacity` | 0–1，越小越透明，当前 `0.5` |
 | 是否启用网站背景与毛玻璃 | 主题 `_config.yml` | `background.enable` | `false` 恢复原纯色背景 |
+| 手机端背景图显示 | 主题 `_config.yml` | `background.mobile_enable` | `true` 手机端显示背景；`false` 手机端隐藏背景图并回退主题背景色（≤ 768px） |
 | 信息卡背景图 | 主题 `_config.yml` | `aside.my_card.background` | 留空恢复主题色渐变 |
 | 信息卡文案 / 状态 | 主题 `_config.yml` | `aside.my_card.description` / `state` / `witty_words` | 展示文本可改 |
 | 首页文章列表布局 | 主题 `_config.yml` | `index_post_list.direction` / `column` / `cover` | `column` / `row`；2 或 3 列；封面左右分布 |
@@ -638,16 +641,66 @@ extends:
 | 隐藏下滑居中的页面名称 | 主题 `_config.yml` | `extends.head` | 注入 `<style>#page-name-mask{display:none!important}</style>` |
 | 评论系统 | 主题 `_config.yml` | `comment.*` 及各评论服务配置 | Twikoo / Waline / Valine / Artalk / Giscus |
 | 页脚内容 | 主题 `_config.yml` + `layout/includes/footer.pug` | `footer.*`、模板文案 | 备案、主题署名、链接 |
+| 页脚扩展信息（徽标 / 运行时间 / 访客统计） | 主题 `_config.yml` + `layout/includes/footer.pug` | `footer.extra.*` | 位于版权栏上方，左侧徽标与运行时间、右侧访客统计图 |
+| 文章页头图背景 | `layout/includes/header.pug` + `source/css/_post/meta.styl` | `--post-bg-cover` | 自动使用文章封面生成模糊暗化背景 |
 | CLI 字符画与主题名 | `scripts/event/welcome.js` | `logo` 字符串、标题行 | 改后重新生成生效 |
 | 页脚主题署名链接 | `layout/includes/footer.pug` | `themeRepoUrl` | 当前指向本 Fork |
 | 浏览器控制台品牌 | `layout/includes/inject/head.pug` | `console.log(' %c St Freya ...')` | 控制台输出 |
 
 ---
 
-## 17. 变更记录
+## 17. 文章头图背景与页脚扩展信息（2026-12-27）
+
+### 17.1 文章页头图背景
+
+St Freya 4.0.0（上游 Solitude v4）的文章页 `#page-header.post-bg` 默认只绘制主题色纯色块（`--efu-main`），在启用站点背景后显得突兀。现改为自动使用当前文章封面作为模糊暗化背景：
+
+- 模板：`layout/includes/header.pug` 在文章页为 `#page-header` 输出内联变量 `--post-bg-cover: url("封面地址")`
+- 样式：`source/css/_post/meta.styl` 中 `#page-header.post-bg::before` 使用 `linear-gradient(...), var(--post-bg-cover, none)`，配合 `filter: blur(16px) saturate(1.15)` 与 `transform: scale(1.12)` 铺满并裁切边缘
+- 无封面文章仍输出 `not-top-img`（60px 顶栏），不会出现空白头图；`--post-bg-cover` 缺失时回退为原主题色
+- 无封面文章的 `#post-info` 直接渲染在 `#post` 卡片内部（`layout/post.pug`），原先使用 `background: var(--efu-hovertext)`（浅色模式下即主题蓝色）形成卡片内的大色块。现改为透明背景，标题 / 分类 / 标签 / 元信息改用 `--efu-fontcolor`、`--efu-secondtext` 与 `--efu-theme-op` 等卡片内文字色，移动端保持左对齐；`#post` 的毛玻璃或卡片底色直接透出
+- 移动端（≤ 768px）头图伪元素铺满整个头部，`#post-info` 底部改为黑色渐变遮罩，保证白色标题可读
+- 标题、分类、元信息文字增加轻微 `text-shadow`，右侧封面卡片（`.post-cover-aside`）保持不变
+
+### 17.2 页脚扩展信息
+
+原先通过 `extends.body` 直接向 `<body>` 末尾注入的访客统计图、站点徽标与运行时间脚本内容会脱离 `<footer>`，在页脚下方形成大块纯色区域。现由主题页脚模板统一渲染：
+
+```yaml
+footer:
+  extra:
+    enable: true
+    badge:
+      enable: true
+      image: /img/your-badge.webp       # 站点徽标图片地址（示例占位，请替换为自有图片或图床地址）
+      url: https://example.com/          # 点击跳转地址（示例占位，可留空）
+      alt: St Freya
+    runtime:
+      enable: true
+      start: 2024-01-01 00:00:00         # 站点创建时间（示例占位，请按实际填写）
+      prefix: 本站已运行
+    visitors:
+      enable: true
+      image: /img/your-visitors.svg      # 访客统计图地址（示例占位，请替换为自有地址）
+      url:                               # 点击跳转地址（示例占位，可留空）
+      alt: 访客计数
+```
+
+- DOM 位置：`footer#footer` 内、`#footer-bar` 版权栏上方，`.footer-extra` 采用最大宽度 1400px 的左右分布（左侧品牌徽标 + 运行时间，右侧访客统计图），移动端自动纵向居中堆叠
+- 运行时间由 `data-site-runtime` 元素与一小段内联脚本实时计算（`x年x月x天x时x分`），监听 `pjax:complete` 事件，Pjax 换页后自动刷新；定时器全局只创建一次
+- 页脚分组 `#st-footer` 与评论弹幕 `.comment-barrage` 仅在配置启用时渲染，不再输出空节点及其外边距
+- 启用站点背景（`background.enable`）时，`#footer` 在 `site-background.styl` 中复用毛玻璃底色，`#footer-bar` 背景透明
+- 站点侧主题配置中已删除 `extends.body` 里对应的三段注入，迁移到 `footer.extra`
+
+---
+
+## 18. 变更记录
 
 | 日期 | 变更内容 | 涉及文件 |
 | --- | --- | --- |
+| 2026-12-27 | 文章页头部由主题色大色块改为文章封面模糊暗化背景；移动端同步调整遮罩；无封面文章卡片内的 `#post-info` 改为透明背景与常规文字色，消除卡片内蓝色块 | `layout/includes/header.pug`、`source/css/_post/meta.styl`、`docs/cover-adapt.md` |
+| 2026-12-27 | 修复页脚过大与内容散落：新增 `footer.extra`（徽标 / 运行时间 / 访客统计），移除空节点占位，页脚启用毛玻璃底色；站点配置中将原 `extends.body` 注入迁移到 `footer.extra` | `layout/includes/footer.pug`、`source/css/_layout/footer.styl`、`source/css/_layout/site-background.styl`、`_config.yml`、`scripts/event/merge_config.js`、站点 `_config.st-freya.yml`、`CHANGELOG.md`、`docs/cover-adapt.md` |
+| 2026-12-27 | 新增 `background.mobile_enable` 手机端背景显示开关：`false` 时 ≤ 768px 隐藏背景图并回退主题背景色，桌面端不受影响 | `_config.yml`、`scripts/event/merge_config.js`、`layout/includes/layout.pug`、`source/css/_layout/site-background.styl`、`docs/cover-adapt.md` |
 | 2026-12-26 | 新增文章封面横屏 / 竖屏 / 方形自适应排版功能，并完成真实图片测试 | `source/js/cover-adapt.js`、`source/js/main.js`、`source/css/_layout/recent-post.styl`、`source/css/_post/meta.styl`、`layout/includes/widgets/home/postList.pug`、`layout/includes/widgets/post/postMeta.pug`、`layout/includes/head/config.pug`、`scripts/event/merge_config.js`、`_config.yml` |
 | 2026-12-26 | 修复竖屏与横屏卡片高度不一致：引入 `--cover-card-height` 统一卡片高度，竖屏 / 方形封面宽度改为按高度与比例计算 | `source/css/_layout/recent-post.styl`、`docs/cover-adapt.md` |
 | 2026-12-26 | 新增本文档 | `docs/cover-adapt.md` |
