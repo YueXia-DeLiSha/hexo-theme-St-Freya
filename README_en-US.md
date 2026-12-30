@@ -8,9 +8,9 @@ English丨[简体中文](README.md)丨[繁體中文](README_zh-Hant.md) 丨 [Esp
 
 <img src="source/img/logo.png" width="120" height="120" alt="St Freya logo" />
 
-# St Freya
+# St Freya（圣芙蕾雅主题）
 
-An elegant Hexo theme forked from Hexo Solitude, featuring adaptive landscape / portrait / square cover layouts, configurable site background with frosted glass, Pjax, PWA, LaTeX and multiple comment systems.
+An elegant Hexo theme forked from Hexo Solitude, with the Chinese name **圣芙蕾雅主题** (St Freya Theme). It features adaptive landscape / portrait / square cover layouts, configurable site background with frosted glass, footer extensions, Pjax, PWA, LaTeX and multiple comment systems.
 
 Original theme design authorized by [@张洪 Heo](https://github.com/zhheo); this fork customizes the theme based on Solitude.
 
@@ -26,11 +26,21 @@ Original theme design authorized by [@张洪 Heo](https://github.com/zhheo); thi
   <img src="source/img/brand/solitude-banner.webp" width="960" height="540" alt="St Freya banner" />
 </p>
 
-## Features
+## New features compared with upstream Solitude
 
-- Automatic cover orientation adaptation (landscape / portrait / square) with unified card heights
-- Configurable site background image and frosted glass effect
-- Configurable sidebar info-card background image, avatar overlay removed
+- Automatic cover orientation adaptation (landscape / portrait / square) with unified card heights (`index_post_list.cover_adapt`)
+- Configurable site background image and frosted glass effect (`background.*`), with a mobile background switch (`background.mobile_enable`)
+- Transparent mobile category bar with individual frosted-glass pill buttons (the selected pill keeps the theme color)
+- Configurable sidebar info-card background image (`aside.my_card.background`), avatar overlay removed
+- Configurable navigation hover text color (`theme_color.nav_hover_text`); academy-style default Chinese labels: 学园档案室 / 档案分类处 / 档案标签 / 关于学园
+- Footer extended info (site badge / runtime / visitors image, `footer.extra.*`) and footer image links (`footer-extends`, left / right groups via `direction`)
+- Article page header automatically uses the current post cover as a blurred, darkened background
+- Branding for St Freya（圣芙蕾雅主题）: default site name, CLI banner, console brand and footer attribution, keeping the `Based on Solitude` credit
+
+For configuration fields, defaults and examples, see [docs/features.md](./docs/features.md) (Chinese).
+
+### Inherited from upstream Solitude
+
 - Pjax page loading, LazyLoad, PWA offline support
 - Comments (Twikoo, Waline, Valine, Artalk, Giscus), dual comment systems supported
 - Light / dark mode switching
@@ -59,7 +69,7 @@ Original theme design authorized by [@张洪 Heo](https://github.com/zhheo); thi
    theme: st-freya
    ```
 
-3. See [_config.yml](./_config.yml) for theme configuration and [docs/cover-adapt.md](./docs/cover-adapt.md) for architecture and options of the new features. For more basic configuration, refer to the [Solitude documentation](https://solitude.js.org/).
+3. See [_config.yml](./_config.yml) for theme configuration, [docs/features.md](./docs/features.md) (Chinese) for the feature list and configuration guide of additions over upstream Solitude, and [docs/cover-adapt.md](./docs/cover-adapt.md) for architecture and options of the new features. For more basic configuration, refer to the [Solitude documentation](https://solitude.js.org/).
 
 ## Browser Extension API
 

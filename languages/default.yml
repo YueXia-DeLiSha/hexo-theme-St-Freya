@@ -1,3 +1,4 @@
+# Modified by YueXia-DeLiSha
 framework_by: 框架：
 theme_by: 主题：
 
@@ -33,11 +34,11 @@ time:
   month: "个月前"
 
 page:
-  tag: 标签
-  category: 分类
-  tags: 全部标签
-  categories: 全部分类
-  archives: 文章
+  tag: 档案标签
+  category: 档案分类处
+  tags: 档案标签
+  categories: 档案分类处
+  archives: 学园档案室
   404: 页面未找到
 
 nav:

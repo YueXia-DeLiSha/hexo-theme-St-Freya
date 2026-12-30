@@ -1,8 +1,8 @@
 {
   "modifiedBy": "Modified by YueXia-DeLiSha",
   "name": "hexo-theme-st-freya",
-  "version": "4.1.0",
-  "description": "St Freya - A Hexo theme based on Solitude.",
+  "version": "4.2.0",
+  "description": "圣芙蕾雅主题 (St Freya) - A Hexo theme based on Solitude.",
   "main": "package.json",
   "files": [
     "layout",
@@ -22,6 +22,7 @@
     "MODIFICATION_SCOPE.md",
     "CHANGELOG.md",
     "docs/cover-adapt.md",
+    "docs/features.md",
     "docs/shared-assets.json",
     "docs/shared-assets.md"
   ],

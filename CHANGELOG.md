@@ -12,6 +12,80 @@ All notable changes made to **St Freya** (based on `hexo-theme-solitude`).
 
 ---
 
+## 4.2.0 (2026-12-30)
+
+> 记录分类：新增功能 / 修复问题 / 默认配置与命名调整 / 文档与记录 / 站点侧主题配置（不入主题仓库）。
+
+### 新增功能
+
+#### 页脚扩展图片链接（`footer-extends`）
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `layout/includes/footer.pug` | 新增 `footerExtendsList()` mixin：在版权栏上方、`footer.extra` 之前渲染 `.footer-extends`，按 `direction` 分左右两组输出图片链接 |
+| `source/css/_layout/footer.styl` | 新增 `.footer-extends*` 样式：桌面端左右分组对齐、移动端（≤ 768px）堆叠居中、组内换行、图片默认高 30px |
+| `scripts/helper/footer_extends.js` | 新增 `footer_extends()` 辅助函数：清洗字段、规范化 `width` / `height`、处理后缀默认值与左右分组 |
+| `_config.yml` | 新增顶层 `footer-extends` 配置说明与示例（默认全部注释，不启用） |
+| `scripts/event/merge_config.js` | 补充 `footer-extends` 默认空数组 |
+
+### 修复问题
+
+#### 移动端页脚白条（`#footer` / `#footer-bar` 白色边框线）
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `source/css/_layout/site-background.styl` | `body.has-site-bg` 下两处白色边框线全部移除：`#footer` 的 `border-top`（`1px solid rgba(255, 255, 255, 0.45)` 白色描边）改为 `none`；`#footer #footer-bar` 在 `background transparent` 外补充 `border-top none`（其浅色模式 `--style-border-always` 为 `1px solid #e3e8f7`）。启用网站背景时毛玻璃页脚不再出现横贯页面的白条 |
+
+排查与验证：
+
+- 线上站点移动端 390×844 视口：`footer.extra` 仅启用运行时间（`footerImages` 为空），`#footer-bar` 顶部位于 y=711px，计算样式 `border-top: 1px solid rgb(227, 232, 247)`，截图像素采样与计算值一致；注入 `#footer-bar { border-top: none !important; }` 后该亮线消失。
+- 本地 706×650 视口（默认配置仅启用 `#footer-bar`）：首轮修复移除 `#footer-bar` 边框后，页脚顶部首行仍为 `rgb(208, 198, 227)`（`#footer` 白色描边叠加色），玻璃底色为 `rgb(169, 151, 205)`；在 `#footer` 同时改为 `border-top none` 后，顶部边界首行变为 `rgb(169, 152, 205)`，与玻璃底色一致，截图中白条消失。
+- 两处均与 `footer.extra` 图片、`footer-extends`、横向溢出无关；此前记录的“`site-bg-mobile-off` 隐藏背景图后页脚玻璃变白带”属于另一条独立现象，不是本次用户截图中的白条。
+
+#### 移动端顶部分类栏与胶囊按钮样式（“栏透明 + 按钮毛玻璃”）
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `source/css/_page/_home/category-bar.styl` | ≤768px 下 `.home-category-bar` 的 `background` 由 `var(--efu-background)`（浅色模式呈纯色白条）改为 `transparent`，分类栏本身保持透明 |
+| `source/css/_layout/site-background.styl` | 新增 `body.has-site-bg:not(.site-bg-mobile-off)` 且 ≤768px 时的毛玻璃规则：仅为未选中胶囊按钮 `.category-bar-item:not(.select) a:not(:hover)` 应用 `background var(--site-glass-bg)`、`border-color var(--site-glass-border)`、`backdrop-filter blur(...) saturate(140%)`；不为整条 `.home-category-bar` 添加毛玻璃背景；选中态保留主题色 |
+
+- 桌面端（> 768px）分类栏样式保持不变；`site-bg-mobile-off` 或未启用背景时分类栏透明显示页面底色，胶囊按钮保持原有白底 / 主题色选中样式。
+- 验证：本地 400×561 移动视口下 `.home-category-bar` 计算样式为 `background: rgba(0, 0, 0, 0); backdrop-filter: none`，未选中胶囊按钮为 `rgba(255, 255, 255, 0.5)` + `blur(18px) saturate(1.4)` + `1px solid rgba(255, 255, 255, 0.45)` 边框，选中按钮仍为主题蓝；截图中长条毛玻璃已消失，仅保留独立毛玻璃胶囊。
+
+### 默认配置与命名调整
+
+#### 学园风格默认中文命名
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `languages/zh-CN.yml` | 默认文案调整：`page.archives` 文章 → 学园档案室；`page.category` / `page.categories` 分类 / 全部分类 → 档案分类处；`page.tag` / `page.tags` 标签 / 全部标签 → 档案标签；文件头添加 `Modified by YueXia-DeLiSha` |
+| `languages/default.yml` | 与 `zh-CN.yml` 同步（默认兜底语言文件）；文件头添加修改标记 |
+| `_config.yml` | 导航菜单注释示例同步为：学园档案室 / 档案分类处 / 档案标签 / 关于学园 |
+
+- `en.yml`、`zh-TW.yml`、`es.yml` 保持各自语言翻译不变。
+
+### 文档与记录
+
+| 文件 | 修改内容 |
+| --- | --- |
+| `docs/features.md` | **新增**《圣芙蕾雅主题（St Freya）功能配置说明》：只说明新增功能怎么配置（功能总览、配置项、默认值、示例、综合配置、构建排错）；不记录修改过程、排查过程或变更历史 |
+| `docs/cover-adapt.md` | 架构与实现说明同步：可自定义项总览补充导航悬停文字色与学园默认命名；第 18 节 `footer-extends`；12.3 节补充移动端分类栏 / 胶囊按钮毛玻璃范围与降级；第 19 节变更记录更新为简要索引（完整修改记录以本 `CHANGELOG.md` 为准） |
+| `README.md`、`README_en-US.md`、`README_es-ES.md`、`README_zh-Hant.md` | 添加中文主题名“**圣芙蕾雅主题**”（St Freya）；中文 README 将特性拆分为“相较于原主题新增功能”对照表（封面方向自适应、背景与毛玻璃及手机端开关、移动端分类栏毛玻璃、信息卡背景、导航悬停文字色、页脚扩展信息、`footer-extends`、学园风格中文命名、文章页头图背景、品牌署名）与“原主题已有功能”；英文 / 西文 / 繁体 README 同步中文名并区分新增与继承功能；安装步骤补充 `docs/features.md` 入口 |
+| `NOTICE.md` | 标题补充中文名“圣芙蕾雅主题”；修改说明补充页脚扩展图片链接、`footer.extra`、学园风格默认命名与功能配置说明文档 |
+| `package.json` | 打包 `files` 白名单加入 `docs/features.md`（避免发布包遗漏功能配置说明）；`description` 更新为 `圣芙蕾雅主题 (St Freya) - A Hexo theme based on Solitude.` |
+| 文档与模板脱敏 | 清理 `CHANGELOG.md`、`docs/cover-adapt.md`、`docs/features.md`、`MODIFICATION_SCOPE.md` 中的本地目录名、本地测试地址与个人站点域名；`.github/ISSUE_TEMPLATE/bug_report.yml` 中示例的本机绝对路径替换为通用占位路径 `E:\your-blog` |
+| `_config.yml` | 头部注释补充 St Freya 作者、仓库地址与 `# Hexo Theme Solitude:` 信息行，不改变任何配置项 |
+| `CHANGELOG.md` | 本文件：按“新增功能 / 修复问题 / 默认配置与命名调整 / 文档与记录 / 站点侧主题配置”分类记录本次全部修改 |
+
+### 站点侧主题配置（不入主题仓库）
+
+- `_config.st-freya.yml`：
+  - `nav.menu`：`归档` → `学园档案室`、`分类` → `档案分类处`、`标签` → `档案标签`、`我的` → `关于学园`（子项 `关于` 保持不变）
+  - 新增 `footer-extends` 配置模板（默认全部注释，不启用）
+
+
+---
+
 ## 4.1.0 (2026-12-27)
 
 ### 修复问题

@@ -79,29 +79,29 @@ body:
         <details>
         <summary><i>示例</i></summary>
         ERROR Process failed: layout/index.pug
-        Error: ENOENT: no such file or directory, open 'E:\OC\Desktop\iCat\Solitude\themes\solitude\layout\includes\widgets\home\bbTimeList.pug'
-            at E:\OC\Desktop\iCat\Solitude\themes\solitude\layout\index.pug line 6
+        Error: ENOENT: no such file or directory, open 'E:\your-blog\themes\solitude\layout\includes\widgets\home\bbTimeList.pug'
+            at E:\your-blog\themes\solitude\layout\index.pug line 6
             at Object.openSync (node:fs:590:3)
             at Object.readFileSync (node:fs:458:35)
-            at Function.read (E:\OC\Desktop\iCat\Solitude\node_modules\pug-load\index.js:85:13)
-            at Object.read (E:\OC\Desktop\iCat\Solitude\node_modules\pug\lib\index.js:164:25)
-            at E:\OC\Desktop\iCat\Solitude\node_modules\pug-load\index.js:28:25
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:26:18)
-            at E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:112:20
+            at Function.read (E:\your-blog\node_modules\pug-load\index.js:85:13)
+            at Object.read (E:\your-blog\node_modules\pug\lib\index.js:164:25)
+            at E:\your-blog\node_modules\pug-load\index.js:28:25
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:26:18)
+            at E:\your-blog\node_modules\pug-walk\index.js:112:20
             at Array.reduce (<anonymous>)
-            at walkAndMergeNodes (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:111:18)
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:40:19)
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:69:26)
-            at E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:112:20
+            at walkAndMergeNodes (E:\your-blog\node_modules\pug-walk\index.js:111:18)
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:40:19)
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:69:26)
+            at E:\your-blog\node_modules\pug-walk\index.js:112:20
             at Array.reduce (<anonymous>)
-            at walkAndMergeNodes (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:111:18)
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:40:19)
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:51:21)
-            at E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:112:20
+            at walkAndMergeNodes (E:\your-blog\node_modules\pug-walk\index.js:111:18)
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:40:19)
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:51:21)
+            at E:\your-blog\node_modules\pug-walk\index.js:112:20
             at Array.reduce (<anonymous>)
-            at walkAndMergeNodes (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:111:18)
-            at walkAST (E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:40:19)
-            at E:\OC\Desktop\iCat\Solitude\node_modules\pug-walk\index.js:112:20
+            at walkAndMergeNodes (E:\your-blog\node_modules\pug-walk\index.js:111:18)
+            at walkAST (E:\your-blog\node_modules\pug-walk\index.js:40:19)
+            at E:\your-blog\node_modules\pug-walk\index.js:112:20
             at Array.reduce (<anonymous>)
         INFO  Hexo is running at http://localhost:4000/ . Press Ctrl+C to stop.
         </details>

@@ -1,11 +1,11 @@
-# St Freya 主题二改——架构与配置说明
+# 圣芙蕾雅主题（St Freya）——架构与配置说明
 
-> 所属项目：St Freya（基于 `hexo-theme-solitude`，本地目录：`主题二改`）
-> 主要功能：文章封面方向自适应、网站背景与毛玻璃、信息卡背景、导航页面名称、品牌与 CLI 字符画
-> 文档日期：2026-12-26
+> 所属项目：圣芙蕾雅主题（St Freya）（基于 `hexo-theme-solitude`）
+> 主要功能：文章封面方向自适应、网站背景与毛玻璃、信息卡背景、导航页面名称、品牌与 CLI 字符画、页脚扩展信息与页脚扩展图片链接、学园风格默认中文命名
+> 文档日期：2026-12-30（初版 2026-12-26）
 > 文档性质：开发架构说明与可配置项速查，供后续二次开发、扩展和维护使用
 >
-> 第 1–11 章为「文章封面横屏 / 竖屏自适应」功能的完整架构说明；第 12–16 章为后续新增的网站外观定制、导航提示与品牌改名说明。
+> 第 1–11 章为「文章封面横屏 / 竖屏自适应」功能的完整架构说明；第 12–16 章为后续新增的网站外观定制、导航提示与品牌改名说明；第 17–18 章为文章头图背景、`footer.extra` 与 `footer-extends`；第 19 章为变更记录（完整修改清单见 [`CHANGELOG.md`](../CHANGELOG.md)）。面向使用者的完整功能配置说明见 [`docs/features.md`](./features.md)。
 
 ---
 
@@ -205,7 +205,7 @@ export const initCoverAdapt = () => void;
 
 ### 5.4 配置契约
 
-主题配置（`主题二改/_config.yml`）：
+主题配置（`_config.yml`）：
 
 ```yaml
 index_post_list:
@@ -475,6 +475,15 @@ background:
 .card-widget:not(.card-info)   // 侧边栏卡片（信息卡除外，它使用自己的背景图）
 .archive-page-shell            // 归档页面板
 
+// 移动端（≤ 768px）顶部分类栏：栏本身透明，仅为胶囊按钮应用毛玻璃
+// 仅 body.has-site-bg:not(.site-bg-mobile-off) 时应用
+.home-category-bar
+  background transparent
+  .category-bar-item:not(.select) a:not(:hover)
+    background var(--site-glass-bg)
+    border-color var(--site-glass-border)
+    backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+
 // 文章页主体 #post：用伪元素承载毛玻璃
 #post
   background transparent
@@ -496,6 +505,7 @@ background:
 ### 12.4 降级
 
 - `background.enable: false` 或 `image` 为空：`body` 不添加 `has-site-bg`，不渲染背景图与毛玻璃样式
+- 手机端隐藏背景图（`mobile_enable: false`，`body.site-bg-mobile-off`）：移动端分类栏不应用毛玻璃，透明显示页面底色
 - 不支持 `backdrop-filter` 的浏览器：仍保留半透明底色，仅缺少模糊效果
 
 ---
@@ -576,14 +586,14 @@ extends:
 
 ### 15.1 CLI 字符画
 
-`hexo g`、`hexo clean`、`hexo server` 等命令启动时会触发 `hexo.on('ready')`，由 `主题二改/scripts/event/welcome.js` 打印字符画和版本信息。
+`hexo g`、`hexo clean`、`hexo server` 等命令启动时会触发 `hexo.on('ready')`，由 `scripts/event/welcome.js` 打印字符画和版本信息。
 
 当前已改为 **St Freya** 字符画：
 
-- 文件：`主题二改/scripts/event/welcome.js`
+- 文件：`scripts/event/welcome.js`
 - 图案由 5 行 `#` 字符组成，通过 `.replace(/#/g, '●')` 转换为圆点
 - 标题行：`=====================[ Hexo Theme - St Freya ]======================`
-- 版本号读取 `主题二改/package.json` 的 `version`
+- 版本号读取 `package.json` 的 `version`
 - 显示本 Fork 仓库链接：`GitHub: https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya`
 - 保留 `Based on Solitude` 上游仓库署名，符合 Apache-2.0 的归属保留要求
 - 注：GitHub 仓库名不允许包含空格，因此链接使用连字符形式 `hexo-theme-St-Freya`
@@ -634,14 +644,17 @@ extends:
 | 首页文章列表布局 | 主题 `_config.yml` | `index_post_list.direction` / `column` / `cover` | `column` / `row`；2 或 3 列；封面左右分布 |
 | 封面方向自适应 | 主题 `_config.yml` | `index_post_list.cover_adapt` | `false` 关闭，恢复默认封面排版 |
 | 主题强调色 | 主题 `_config.yml` | `theme_color.dark` / `light` | 十六进制颜色 |
+| 导航悬停文字色 | 主题 `_config.yml` | `theme_color.nav_hover_text.dark` / `.light` | 主题色背景上的悬停 / 选中态文字颜色 |
 | 深浅模式 | 主题 `_config.yml` | `display_mode.type` | `auto` / `dark` / `light` |
 | 字体与字号 | 主题 `_config.yml` | `font.*` | 全局字体、代码字体与大小 |
-| 导航菜单 | 主题 `_config.yml` | `nav.menu` / `nav.group` / `nav.right` | 菜单项与分组下拉 |
+| 导航菜单 | 主题 `_config.yml` | `nav.menu` / `nav.group` / `nav.right` | 菜单项与分组下拉；默认示例采用学园风格名称 |
+| 默认中文命名（学园风格） | `languages/zh-CN.yml`、`languages/default.yml`、`nav.menu` | `page.archives` / `page.category` / `page.tags` / `page.tag`、菜单键名 | 学园档案室 / 档案分类处 / 档案标签 / 关于学园；`en` / `zh-TW` / `es` 未改动 |
 | 侧边栏卡片顺序 / 吸附 | 主题 `_config.yml` | `aside.home` / `aside.post` / `aside.page` 的 `Sticky` / `noSticky` | 控制展示哪些卡片 |
 | 隐藏下滑居中的页面名称 | 主题 `_config.yml` | `extends.head` | 注入 `<style>#page-name-mask{display:none!important}</style>` |
 | 评论系统 | 主题 `_config.yml` | `comment.*` 及各评论服务配置 | Twikoo / Waline / Valine / Artalk / Giscus |
 | 页脚内容 | 主题 `_config.yml` + `layout/includes/footer.pug` | `footer.*`、模板文案 | 备案、主题署名、链接 |
 | 页脚扩展信息（徽标 / 运行时间 / 访客统计） | 主题 `_config.yml` + `layout/includes/footer.pug` | `footer.extra.*` | 位于版权栏上方，左侧徽标与运行时间、右侧访客统计图 |
+| 页脚扩展图片链接 | 主题 `_config.yml` + `layout/includes/footer.pug` | `footer-extends`（或 `footer.extends`） | 位于版权栏上方、`footer.extra` 之前，按 `direction` 分左右两组插入图片链接 |
 | 文章页头图背景 | `layout/includes/header.pug` + `source/css/_post/meta.styl` | `--post-bg-cover` | 自动使用文章封面生成模糊暗化背景 |
 | CLI 字符画与主题名 | `scripts/event/welcome.js` | `logo` 字符串、标题行 | 改后重新生成生效 |
 | 页脚主题署名链接 | `layout/includes/footer.pug` | `themeRepoUrl` | 当前指向本 Fork |
@@ -694,10 +707,60 @@ footer:
 
 ---
 
-## 18. 变更记录
+## 18. 页脚扩展图片链接（`footer-extends`）
+
+页脚新增扩展图片链接能力：在主题配置顶层添加 `footer-extends` 列表，即可向页脚插入任意数量的图片链接；`direction` 将其分到左 / 右两组，分别靠左、靠右对齐。
+
+```yaml
+footer-extends:
+  - name: 圣芙蕾雅学园           # 名称：用作 title / aria-label；未填写 image 时作为文字链接显示
+    image: /img/your-badge.webp  # 图片地址（本地路径或完整 URL）
+    url: https://example.com/    # 点击跳转地址，留空则仅展示图片
+    alt: 圣芙蕾雅学园            # 图片 alt，留空时回退为 name
+    rel: noopener noreferrer     # 链接 rel；外部链接留空时默认 noopener noreferrer
+    direction: left              # left / right
+    width: 200                   # 数字按 px 处理，也可写 200px / 12rem / auto
+    height: 40                   # 数字按 px 处理，也可写 40px / 2.5rem / auto
+  # 第一项↑ 第二项↓
+  - name: 第二个徽章
+    image: /img/another-badge.webp
+    url: https://example.org/
+    direction: right
+    height: 32
+```
+
+| 字段 | 说明 |
+| --- | --- |
+| `name` | 名称，用作链接的 `title` 与 `aria-label`；未填写 `image` 时作为文字链接显示；`name` 与 `image` 都为空时跳过该项 |
+| `image` | 图片地址，支持本地路径与完整 URL |
+| `url` | 点击跳转地址，留空时渲染为不可点击的 `<span>`，仅展示图片或文字 |
+| `alt` | 图片 `alt`，留空时回退为 `name` |
+| `rel` | 链接 `rel` 属性；未填写且为外部链接（`http(s)://` 或 `//`）时默认 `noopener noreferrer` |
+| `direction` | `left` 或 `right`（不区分大小写，缺省或非法值按 `left` 处理），决定归入左侧组还是右侧组 |
+| `width` / `height` | 图片尺寸；纯数字按 `px` 处理，支持 `px` / `rem` / `em` / `%` / `vw` / `vh` / `vmin` / `vmax` / `pt` / `ch` / `ex` 与 `auto`，非法值忽略；两者都留空时默认高 `30px`、宽自适应；只填一项时另一项为 `auto` |
+
+行为说明：
+
+- DOM 结构：`.footer-extends > .footer-extends-inner > .footer-extends-group.footer-extends-left | .footer-extends-right > a.footer-extends-item | span.footer-extends-item > img`；无任何有效项时整块不渲染，不输出空节点
+- 位置：`footer#footer` 内、`#footer-bar` 版权栏上方、`.footer-extra` 之前；`footer.extra` 关闭时仍可单独使用
+- 外链（`http(s)://` 或 `//`）自动 `target="_blank"`；站内链接当前页跳转，仅在显式配置 `rel` 时输出该属性
+- 图片带 `nolazyload` 类与 `loading="lazy"`，避免被站点的懒加载占位图替换；`width` / `height` 以经过白名单校验的行内样式写到 `<img>` 上
+- 响应式：桌面端左右两组分别靠左 / 靠右；宽度 ≤ 768px 时纵向堆叠并居中对齐，组内自动换行
+- 配置入口：主题 `_config.yml` 顶层 `footer-extends`（推荐）或 `footer.extends`（别名），两者同时存在时以 `footer-extends` 为准
+- 辅助函数：`scripts/helper/footer_extends.js` 注册 `footer_extends()`，负责字段清洗、尺寸规范化与左右分组；模板 `layout/includes/footer.pug` 的 `footerExtendsList()` mixin 负责渲染；样式位于 `source/css/_layout/footer.styl`
+
+---
+
+## 19. 变更记录
 
 | 日期 | 变更内容 | 涉及文件 |
 | --- | --- | --- |
+| 2026-12-30 | 文档与模板脱敏：清理本地目录名、本地测试地址与个人站点域名，issue 模板示例路径改为通用占位路径 | 见 `CHANGELOG.md`「文档与记录」 |
+| 2026-12-30 | 移动端顶部分类栏改为“栏透明 + 按钮毛玻璃”：`.home-category-bar` 在 ≤768px 下不再使用 `var(--efu-background)` 纯色底（`transparent`），也不再输出整条毛玻璃背景；启用站点背景且未隐藏手机端背景图时，仅为未选中胶囊按钮应用 `var(--site-glass-bg)` + `backdrop-filter` + `var(--site-glass-border)` 边框，选中态保留主题色，整体与 PC 端一致 | `source/css/_page/_home/category-bar.styl`、`source/css/_layout/site-background.styl`、`docs/cover-adapt.md`、`docs/features.md`、`CHANGELOG.md` |
+| 2026-12-30 | 修复移动端页脚白条（两处）：`#footer` 顶部白色描边（`rgba(255,255,255,.45)`）与 `#footer-bar` 的浅色 `border-top`（`#e3e8f7`）在毛玻璃页脚上显示为白色横线；在 `body.has-site-bg` 下将两处均改为 `border-top: none`（详细排查与验证记录见 `CHANGELOG.md`） | `source/css/_layout/site-background.styl`、`docs/cover-adapt.md`、`CHANGELOG.md` |
+| 2026-12-30 | 学园风格默认中文命名：默认归档页 / 分类页 / 标签页名称与侧边栏标签改为 学园档案室 / 档案分类处 / 档案标签，导航菜单“我的”改为“关于学园”；同步主题示例配置与工程内默认语言 | `languages/zh-CN.yml`、`languages/default.yml`、`_config.yml`、站点 `_config.st-freya.yml`、`docs/cover-adapt.md`、`docs/features.md`、`CHANGELOG.md` |
+| 2026-12-30 | 新增面向使用者的《圣芙蕾雅主题（St Freya）功能配置说明》`docs/features.md`：只说明新增功能怎么配置（功能总览、配置项、默认值、示例、构建排错），不记录修改 / 排查过程；各语言 README 添加中文主题名“圣芙蕾雅主题”，中文 README 新增“相较于原主题新增功能”对照表并区分“原主题已有功能”，同步文档入口；`NOTICE.md` 标题补充中文名；`package.json` 的 `files` 白名单加入 `docs/features.md` 并补充中文主题名描述 | `docs/features.md`、`README*.md`、`docs/cover-adapt.md`、`CHANGELOG.md`、`NOTICE.md`、`package.json` |
+| 2026-12-30 | 新增页脚扩展图片链接 `footer-extends`：按 `direction` 分左右两组插入图片链接，支持 `name` / `image` / `url` / `alt` / `rel` / `width` / `height`，移动端堆叠居中，无配置时不输出空节点 | `layout/includes/footer.pug`、`source/css/_layout/footer.styl`、`scripts/helper/footer_extends.js`、`_config.yml`、`scripts/event/merge_config.js`、`docs/cover-adapt.md`、`docs/features.md`、`CHANGELOG.md` |
 | 2026-12-27 | 文章页头部由主题色大色块改为文章封面模糊暗化背景；移动端同步调整遮罩；无封面文章卡片内的 `#post-info` 改为透明背景与常规文字色，消除卡片内蓝色块 | `layout/includes/header.pug`、`source/css/_post/meta.styl`、`docs/cover-adapt.md` |
 | 2026-12-27 | 修复页脚过大与内容散落：新增 `footer.extra`（徽标 / 运行时间 / 访客统计），移除空节点占位，页脚启用毛玻璃底色；站点配置中将原 `extends.body` 注入迁移到 `footer.extra` | `layout/includes/footer.pug`、`source/css/_layout/footer.styl`、`source/css/_layout/site-background.styl`、`_config.yml`、`scripts/event/merge_config.js`、站点 `_config.st-freya.yml`、`CHANGELOG.md`、`docs/cover-adapt.md` |
 | 2026-12-27 | 新增 `background.mobile_enable` 手机端背景显示开关：`false` 时 ≤ 768px 隐藏背景图并回退主题背景色，桌面端不受影响 | `_config.yml`、`scripts/event/merge_config.js`、`layout/includes/layout.pug`、`source/css/_layout/site-background.styl`、`docs/cover-adapt.md` |

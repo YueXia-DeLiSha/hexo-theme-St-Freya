@@ -1,6 +1,6 @@
 # NOTICE
 
-## St Freya
+## St Freya（圣芙蕾雅主题）
 
 **Based on hexo-theme-solitude**
 
@@ -11,13 +11,16 @@
 ## Modifications
 
 This repository is a modified fork maintained by **YueXia-DeLiSha** (https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya).
-Modifications and additions were made on 2026-12-26, including:
+Modifications and additions were made on 2026-12-26 to 2026-12-30, including:
 
 - Article cover orientation adaptive layout (`source/js/cover-adapt.js`, related styles/templates)
 - Website background and frosted glass module (`source/css/_layout/site-background.styl`, related config/templates)
+- Footer extension image links (`footer-extends`, `scripts/helper/footer_extends.js`, related styles/templates)
+- Footer extended info (`footer.extra`: site badge, runtime, visitors image)
+- Academy-style default Chinese labels: 学园档案室 / 档案分类处 / 档案标签 / 关于学园 (`languages/zh-CN.yml`, `languages/default.yml`, menu examples)
 - Sidebar information card background configuration and removal of avatar display
 - Brand rename to St Freya, CLI ASCII banner and footer/console attribution updates
-- Added documentation: `MODIFICATION_SCOPE.md`, `NON_COMMERCIAL_NOTICE.md`, `NOTICE.md`, `CHANGELOG.md`, `docs/cover-adapt.md`
+- Added documentation: `MODIFICATION_SCOPE.md`, `NON_COMMERCIAL_NOTICE.md`, `NOTICE.md`, `CHANGELOG.md`, `docs/cover-adapt.md`, `docs/features.md`
 - Modified files carry a `Modified by YueXia-DeLiSha` header or metadata notice; see `CHANGELOG.md` for the full list of changed files
 
 All upstream copyright, attribution and license notices are retained. See `docs/cover-adapt.md` (change log) and `MODIFICATION_SCOPE.md` for details.

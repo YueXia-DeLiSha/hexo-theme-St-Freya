@@ -8,9 +8,9 @@
 
 <img src="source/img/logo.png" width="120" height="120" alt="St Freya logo" />
 
-# St Freya
+# St Freya（圣芙蕾雅主题）
 
-Un tema elegante para Hexo basado en Hexo Solitude, con adaptación automática de portadas horizontales / verticales / cuadradas, fondo del sitio y efecto vidrio esmerilado configurables, Pjax, PWA, LaTeX y múltiples sistemas de comentarios.
+Un tema elegante para Hexo basado en Hexo Solitude, con el nombre chino **圣芙蕾雅主题** (tema St Freya). Incluye adaptación automática de portadas horizontales / verticales / cuadradas, fondo del sitio y efecto vidrio esmerilado configurables, extensiones del pie de página, Pjax, PWA, LaTeX y múltiples sistemas de comentarios.
 
 Diseño original del tema autorizado por [@张洪 Heo](https://github.com/zhheo); este fork personaliza el tema a partir de Solitude.
 
@@ -26,11 +26,21 @@ Diseño original del tema autorizado por [@张洪 Heo](https://github.com/zhheo)
   <img src="source/img/brand/solitude-banner.webp" width="960" height="540" alt="St Freya banner" />
 </p>
 
-## Características
+## Novedades frente a Solitude
 
-- Adaptación automática de portadas horizontal / vertical / cuadrada con altura de tarjeta unificada
-- Fondo del sitio y efecto vidrio esmerilado configurables
-- Imagen de fondo de la tarjeta de información configurable, sin avatar superpuesto
+- Adaptación automática de portadas horizontal / vertical / cuadrada con altura de tarjeta unificada (`index_post_list.cover_adapt`)
+- Fondo del sitio y efecto vidrio esmerilado configurables (`background.*`), con interruptor de fondo en móvil (`background.mobile_enable`)
+- Barra de categorías móvil transparente con botones tipo píldora en vidrio esmerilado individual (el botón seleccionado conserva el color del tema)
+- Imagen de fondo de la tarjeta de información configurable (`aside.my_card.background`), sin avatar superpuesto
+- Color del texto al pasar el cursor en la navegación configurable (`theme_color.nav_hover_text`); etiquetas chinas predeterminadas de estilo academia: 学园档案室 / 档案分类处 / 档案标签 / 关于学园
+- Información ampliada del pie de página (insignia del sitio / tiempo de actividad / imagen de visitantes, `footer.extra.*`) y enlaces de imagen adicionales (`footer-extends`, grupos izquierda / derecha según `direction`)
+- La cabecera de los artículos usa automáticamente la portada actual como fondo desenfocado y oscurecido
+- Identidad de St Freya（圣芙蕾雅主题）: nombre predeterminado del sitio, banner CLI, marca de consola y atribución del pie de página, conservando el crédito `Based on Solitude`
+
+Para ver los campos de configuración, valores predeterminados y ejemplos, consulta [docs/features.md](./docs/features.md) (en chino).
+
+### Heredado de Solitude
+
 - Carga diferida de páginas (Pjax), LazyLoad de imágenes, PWA
 - Comentarios (Twikoo, Waline, Valine, Artalk, Giscus), con soporte de doble comentario
 - Cambio entre modo claro y oscuro
@@ -59,7 +69,7 @@ Diseño original del tema autorizado por [@张洪 Heo](https://github.com/zhheo)
    theme: st-freya
    ```
 
-3. Consulta [_config.yml](./_config.yml) para la configuración del tema y [docs/cover-adapt.md](./docs/cover-adapt.md) para la arquitectura y opciones de las nuevas funciones. Para más configuración básica, revisa la [documentación de Solitude](https://solitude.js.org/).
+3. Consulta [_config.yml](./_config.yml) para la configuración del tema, [docs/features.md](./docs/features.md) (en chino) para la lista de funciones y la guía de configuración de las novedades respecto a Solitude, y [docs/cover-adapt.md](./docs/cover-adapt.md) para la arquitectura y opciones de las nuevas funciones. Para más configuración básica, revisa la [documentación de Solitude](https://solitude.js.org/).
 
 ## API de extensión del navegador
 

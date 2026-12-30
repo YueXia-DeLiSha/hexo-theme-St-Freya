@@ -182,6 +182,7 @@ hexo.extend.filter.register(
           },
         },
       },
+      "footer-extends": [],
       errorpage: {
         img: "https://7.isyangs.cn/34/65f2e65eae32a-34.png",
         text: "404 Not Found",

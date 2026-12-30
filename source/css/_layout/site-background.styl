@@ -35,6 +35,17 @@ body.has-site-bg
     -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
     backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
 
+  // 移动端首页 / 分类页 / 归档页顶部分类栏：栏本身保持透明，仅为胶囊按钮应用毛玻璃，避免整条玻璃横条过于突兀
+  &:not(.site-bg-mobile-off)
+    +maxWidth768()
+      .home-category-bar
+        .category-bar-item
+          &:not(.select) a:not(:hover)
+            background var(--site-glass-bg)
+            border-color var(--site-glass-border)
+            -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+            backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
+
   // 文章页主体面板：用伪元素承载毛玻璃，避免影响内部 fixed 元素定位
   #post
     position relative
@@ -61,10 +72,11 @@ body.has-site-bg
   // 页脚同样使用毛玻璃底色，避免站点背景上出现大块纯色页脚
   #footer
     background var(--site-glass-bg)
-    border-top 1px solid var(--site-glass-border)
+    border-top none
     -webkit-backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
     backdrop-filter blur(var(--site-glass-blur, 18px)) saturate(140%)
 
     #footer-bar
       background transparent
+      border-top none
 // --------------------------- end ---------------------------

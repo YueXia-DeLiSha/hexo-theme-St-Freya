@@ -169,6 +169,88 @@
       display flex
       margin-left 8px
 
+  // 页脚扩展图片链接（footer-extends，位于版权栏上方、footer.extra 之前）
+  .footer-extends
+    width 100%
+    max-width 1400px
+    margin 0 auto
+    padding 1rem 1.5rem 0
+    box-sizing border-box
+
+    +maxWidth768()
+      padding .75rem 1rem 0
+
+    &-inner
+      display flex
+      flex-direction row
+      align-items center
+      justify-content space-between
+      gap .5rem 1.5rem
+
+      +maxWidth768()
+        flex-direction column
+        justify-content center
+        gap .5rem
+
+    &-group
+      display flex
+      flex-direction row
+      flex-wrap wrap
+      align-items center
+      gap .5rem 1rem
+      min-width 0
+
+      +maxWidth768()
+        justify-content center
+
+    &-left
+      justify-content flex-start
+      margin-right auto
+
+      +maxWidth768()
+        justify-content center
+        margin-right 0
+
+    &-right
+      justify-content flex-end
+      margin-left auto
+
+      +maxWidth768()
+        justify-content center
+        margin-left 0
+
+    &-item
+      display inline-flex
+      align-items center
+      max-width 100%
+      line-height 0
+      color var(--efu-fontcolor)
+      text-decoration none
+      transition .3s
+
+      img
+        display block
+        width auto
+        height 30px
+        max-width 100%
+        object-fit contain
+        border-radius 4px
+
+    a.footer-extends-item
+      cursor pointer
+
+      &:hover
+        transform translateY(-2px)
+        color var(--efu-main)
+
+        img
+          opacity .9
+
+    &-name
+      font-size .8rem
+      line-height 1.2
+      color var(--efu-fontcolor)
+
   // 页脚扩展信息（徽标 / 运行时间 / 访客统计）
   .footer-extra
     width 100%

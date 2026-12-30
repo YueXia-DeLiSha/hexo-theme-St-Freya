@@ -1,6 +1,9 @@
 # Modified by YueXia-DeLiSha
 # ---------------------------
 # Hexo Theme St Freya (based on Solitude)
+# Hexo Theme St Freya by yuexia-delisha
+# Github: https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya
+# Hexo Theme Solitude:
 # Author: 伍十七(@everfu)
 # Github: https://github.com/everfu/hexo-theme-solitude
 #
@@ -40,14 +43,14 @@ nav:
   menu:
     # 首页: / # name: link
     # 文章: # name
-    #   归档: /archives/ || fas fa-folder-closed # item name: link || icon
-    #   分类: /categories/ || fas fa-clone
-    #   标签: /tags/ || fas fa-tags
+    #   学园档案室: /archives/ || fas fa-folder-closed # item name: link || icon
+    #   档案分类处: /categories/ || fas fa-clone
+    #   档案标签: /tags/ || fas fa-tags
     # 友链:
     #   朋友圈: /moments/ || fas fa-wifi
     #   友情链接: /links/ || fas fa-user-group
     #   宝藏博主: javascript:travelling() || fas fa-gift
-    # 我的:
+    # 关于学园:
     #   关于: /about/ || fas fa-user
     #   装备: /kit/ || fas fa-laptop
     #   音乐馆: /music/ || fas fa-music
@@ -601,6 +604,22 @@ footer:
       image: # 图片地址
       url: # 点击跳转地址，留空则不可点击
       alt: 访客计数
+# --------------------------- end ---------------------------
+
+# --------------------------- start ---------------------------
+# Footer Extends
+# 页脚扩展图片链接（St Freya 新增）
+# 渲染在页脚版权栏上方、footer.extra 区域之前，按 direction 分为左 / 右两组
+# 也可写在 footer.extends 下；两者同时配置时以 footer-extends 为准
+footer-extends:
+  # - name: 圣芙蕾雅学园 # 名称：用作 title / aria-label；未填写 image 时作为文字链接显示
+  #   image: /img/your-badge.webp # 图片地址（本地路径或完整 URL）
+  #   url: https://example.com/ # 点击跳转地址，留空则仅展示图片
+  #   alt: 圣芙蕾雅学园 # 图片 alt，留空时回退为 name
+  #   rel: noopener noreferrer # 链接 rel；外部链接留空时默认 noopener noreferrer
+  #   direction: left # left / right，决定位于左侧组还是右侧组
+  #   width: 200 # 图片宽度，数字按 px 处理，也可写 200px / 12rem / auto
+  #   height: 40 # 图片高度，数字按 px 处理，也可写 40px / 2.5rem / auto；都留空时默认高 30px
 # --------------------------- end ---------------------------
 
 # --------------------------- start ---------------------------

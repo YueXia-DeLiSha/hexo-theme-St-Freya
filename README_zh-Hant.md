@@ -8,9 +8,9 @@
 
 <img src="source/img/logo.png" width="120" height="120" alt="St Freya logo" />
 
-# St Freya
+# St Freya（圣芙蕾雅主题）
 
-一款基於 Hexo Solitude 二次開發的優雅 Hexo 主題，支援文章封面橫豎屏自適應、網站背景與毛玻璃、懶載入、PWA、LaTeX 以及多種評論系統。
+**圣芙蕾雅主题（St Freya）** 是一款基於 Hexo Solitude 二次開發的優雅 Hexo 主題：在保留原主題全部功能的基礎上，新增文章封面橫豎屏自適應、網站背景與毛玻璃、頁腳擴展模組、頁腳擴展圖片連結與學園風格中文命名等功能。
 
 原主題設計由 [@張洪 Heo](https://github.com/zhheo) 授權，本 Fork 在 Solitude 基礎上進行個性化改造。
 
@@ -26,11 +26,17 @@
   <img src="source/img/brand/solitude-banner.webp" width="960" height="540" alt="St Freya banner" />
 </p>
 
-## 特性
+## 相較於原主題新增功能
 
 - 文章封面橫屏 / 豎屏 / 方形自動適配排版，卡片高度統一
 - 網站背景圖與毛玻璃效果可設定
 - 側邊欄資訊卡背景圖可設定，移除頭像遮擋
+- 頁腳擴展資訊（站點徽標 / 運行時間 / 訪客統計圖）與頁腳擴展圖片連結（`footer-extends`，依 `direction` 分左右兩組）
+- 移動端分類欄保持透明，未選中的膠囊按鈕單獨套用毛玻璃（選中項保留主題色）
+- 文章頁頭圖自動使用目前文章封面作為模糊暗化背景
+- 導航懸停文字色可設定（`theme_color.nav_hover_text`）；預設中文命名適配學園風格：学园档案室 / 档案分类处 / 档案标签 / 关于学园
+### 繼承自原主題 Solitude
+
 - 頁面懶載入（Pjax）、圖片懶載入（LazyLoad）、離線應用（PWA）
 - 評論（Twikoo、Waline、Valine、Artalk、Giscus），支援雙評論
 - 晝夜切換（ColorMode）
@@ -59,7 +65,7 @@
    theme: st-freya
    ```
 
-3. 主題設定見 [_config.yml](./_config.yml)，新增功能的架構與設定說明見 [docs/cover-adapt.md](./docs/cover-adapt.md)。更多基礎設定可參考 [Solitude 文件](https://solitude.js.org/)。
+3. 主題設定見 [_config.yml](./_config.yml)，新增功能的架構與設定說明見 [docs/features.md](./docs/features.md)（簡體中文，相較原主題新增功能與完整設定說明）與 [docs/cover-adapt.md](./docs/cover-adapt.md)。更多基礎設定可參考 [Solitude 文件](https://solitude.js.org/)。
 
 ## 瀏覽器擴充 API
 

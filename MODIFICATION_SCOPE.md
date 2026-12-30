@@ -1,6 +1,6 @@
 # 修改许可与范围说明（Apache-2.0 + 附加非商业声明）
 
-> 适用项目：**St Freya**（基于 `everfu/hexo-theme-solitude`，本地目录 `主题二改`）
+> 适用项目：**圣芙蕾雅主题（St Freya）**（基于 `everfu/hexo-theme-solitude`）
 > 当前版本：`4.0.0`（上游 `dev` 分支，提交 `982b29d2`）
 > 上游许可证：**Apache License 2.0**（全文见 [LICENSE](./LICENSE)）
 > 原始版权：`Copyright 2024 - Present everfu`

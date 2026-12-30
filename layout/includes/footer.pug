@@ -14,6 +14,8 @@ include ./mixins/common.pug
 - const showFooterRuntime = footerExtra.enable && footerRuntime.enable && footerRuntime.start
 - const showFooterVisitors = footerExtra.enable && footerVisitors.enable && footerVisitors.image
 - const hasFooterExtra = showFooterBadge || showFooterRuntime || showFooterVisitors
+- const footerExtends = footer_extends()
+- const hasFooterExtends = footerExtends.left.length > 0 || footerExtends.right.length > 0
 - const hasFooterGroups = (group && Object.keys(group).length > 0) || theme.footer.randomlink
 - const hexoUrl = 'https://hexo.io/'
 - const themeRepoUrl = 'https://github.com/YueXia-DeLiSha/hexo-theme-St-Freya'
@@ -183,6 +185,45 @@ mixin footerExtraInfo()
             span.footer-extra-visitors
               img.nolazyload(src=footerVisitors.image, alt=footerVisitors.alt || '', loading="lazy")
 
+//- 页脚扩展图片链接组件（footer-extends，位于版权栏上方、footer.extra 之前）
+mixin footerExtendsList()
+  if hasFooterExtends
+    .footer-extends
+      .footer-extends-inner
+        each groupName in ['left', 'right']
+          - const items = footerExtends[groupName]
+          if items.length > 0
+            .footer-extends-group(class='footer-extends-' + groupName)
+              each item in items
+                if item.url
+                  a.footer-extends-item(
+                    href=url_for(item.url)
+                    title=item.name || item.alt || undefined
+                    aria-label=item.alt || item.name || undefined
+                    target=item.external ? '_blank' : undefined
+                    rel=item.rel || undefined
+                  )
+                    if item.image
+                      img.nolazyload(
+                        src=url_for(item.image)
+                        alt=item.alt || ''
+                        style=item.style || undefined
+                        loading="lazy"
+                      )
+                    else
+                      span.footer-extends-name= item.name
+                else
+                  span.footer-extends-item(title=item.name || item.alt || undefined)
+                    if item.image
+                      img.nolazyload(
+                        src=url_for(item.image)
+                        alt=item.alt || ''
+                        style=item.style || undefined
+                        loading="lazy"
+                      )
+                    else
+                      span.footer-extends-name= item.name
+
 //- 站点运行时间脚本（支持 Pjax 换页后自动刷新）
 mixin footerRuntimeScript()
   script.
@@ -241,6 +282,7 @@ mixin commentBarrage()
 +postFooterBar()
 +footerDeals()
 +footerGroups()
++footerExtendsList()
 +footerExtraInfo()
 if showFooterRuntime
   +footerRuntimeScript()
